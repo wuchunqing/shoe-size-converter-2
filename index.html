@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shoe Size Converter — US, UK, EU, CM, Mondopoint &amp; Charts</title>
+  <meta name="description" content="Free shoe size converter for men, women, kids &amp; infants. Convert US, UK, EU, JP/CM, China, AU, KR &amp; foot length (cm/in/mm). Charts &amp; measuring tips inspired by Calculator.net, RunRepeat &amp; ISO Mondopoint guides.">
+  <meta name="google-site-verification" content="uz_j2c_UOuyTXyW6W87egnN8gHCyfSqm3kyY_XEx62w" />
+  <meta name="theme-color" content="#0F766E">
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    :root{
+      --primary:#0F766E;--primary-dark:#115E59;--primary-light:#CCFBF1;
+      --accent:#14B8A6;--ink:#134E4A;--muted:#64748B;--line:#E2E8F0;
+      --bg:#F0FDFA;--card:#fff;--radius:16px;
+      --shadow:0 8px 32px rgba(15,118,110,.08);
+    }
+    body{font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:#1E293B;line-height:1.65;font-size:15px}
+    .container{max-width:1080px;margin:0 auto;padding:0 20px}
+    header{background:#fff;border-bottom:1px solid var(--line);padding:16px 0;position:sticky;top:0;z-index:10}
+    .logo{font-size:20px;font-weight:800;color:var(--primary);text-decoration:none}
+    .hero{padding:36px 0 22px;text-align:center;background:linear-gradient(165deg,#CCFBF1,#99F6E4 50%,#F0FDFA)}
+    .hero-badge{display:inline-block;background:var(--primary-light);color:var(--primary-dark);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;padding:6px 14px;border-radius:999px;margin-bottom:12px}
+    .hero h1{font-size:clamp(26px,4vw,38px);font-weight:800;color:var(--ink);margin-bottom:8px;letter-spacing:-.02em}
+    .hero p{max-width:720px;margin:0 auto;color:var(--muted);font-size:15px}
+    .metrics{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:16px}
+    .metric-pill{padding:8px 14px;background:#fff;border:1px solid var(--line);border-radius:999px;font-size:12px;font-weight:700;color:var(--ink)}
+    .metric-pill span{color:var(--primary)}
+    .layout{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:24px;align-items:start;margin:28px 0}
+    .card{background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);padding:28px}
+    .card h2{font-size:18px;font-weight:800;color:var(--ink);margin-bottom:4px}
+    .card .sub{font-size:13px;color:var(--muted);margin-bottom:18px}
+    .sec-label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--primary-dark);margin:16px 0 10px}
+    .sec-label:first-of-type{margin-top:0}
+    .form-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-bottom:14px}
+    label{display:block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin-bottom:5px}
+    .input,.select{width:100%;padding:12px;border:1.5px solid var(--line);border-radius:11px;font:inherit;font-size:14px;font-weight:600;background:#fff}
+    .input:focus,.select:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 3px rgba(15,118,110,.12)}
+    .hint{font-size:12px;color:var(--muted);padding:11px 12px;background:#F8FAFC;border-radius:10px;border-left:3px solid var(--accent);margin-bottom:14px}
+    .opt-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+    .opt-btn{padding:10px 14px;border:1.5px solid var(--line);border-radius:10px;background:#fff;font:inherit;font-size:12px;font-weight:700;cursor:pointer;color:var(--muted)}
+    .opt-btn.active{border-color:var(--primary);background:var(--primary-light);color:var(--primary-dark)}
+    .btn-row{display:flex;gap:10px;flex-wrap:wrap}
+    .btn-main{flex:1;min-width:140px;padding:14px 20px;background:linear-gradient(135deg,#14B8A6,#0F766E);color:#fff;border:none;border-radius:11px;font:inherit;font-size:15px;font-weight:800;cursor:pointer}
+    .btn-ghost{padding:14px 20px;border:1.5px solid var(--line);border-radius:11px;background:#fff;font:inherit;font-size:14px;font-weight:700;cursor:pointer;color:var(--muted)}
+    .live-tag{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--primary-dark);margin-bottom:10px}
+    .live-tag i{width:8px;height:8px;border-radius:50%;background:var(--accent);display:inline-block}
+    .results{display:none;margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+    .results.show{display:block}
+    .plan-preview{margin-top:22px;padding-top:20px;border-top:1px dashed var(--line)}
+    .plan-preview.hide{display:none}
+    .plan-preview h3{font-size:15px;font-weight:800;color:var(--ink);margin-bottom:4px}
+    .plan-preview .pv-sub{font-size:13px;color:var(--muted);margin-bottom:14px}
+    .preview-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px}
+    .preview-cell{background:#F8FAFC;border:1px dashed #CBD5E1;border-radius:12px;padding:14px;text-align:center}
+    .preview-cell .k{font-size:10px;font-weight:700;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+    .preview-cell .v{font-size:14px;font-weight:800;color:#94A3B8}
+    .result-hero{text-align:center;color:#fff;border-radius:18px;padding:24px;margin-bottom:14px;background:linear-gradient(145deg,#14B8A6,#0F766E)}
+    .result-hero .lbl{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.1em;opacity:.92}
+    .result-hero .val{font-size:clamp(30px,7vw,48px);font-weight:900;margin:8px 0 4px}
+    .result-hero .sub{font-size:14px;opacity:.95}
+    .result-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+    .result-cell{background:#F8FAFC;border:1px solid var(--line);border-radius:12px;padding:14px;text-align:center}
+    .result-cell .k{font-size:10px;font-weight:700;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+    .result-cell .v{font-size:16px;font-weight:800;color:var(--primary-dark)}
+    .summary-table,.compare-table,.ref-table{width:100%;border-collapse:collapse}
+    .summary-table{font-size:14px}
+    .summary-table td{padding:9px 0;border-bottom:1px solid var(--line)}
+    .summary-table td:first-child{color:var(--muted);font-weight:600;width:52%}
+    .summary-table td:last-child{font-weight:700;text-align:right}
+    .compare-table{font-size:13px;margin:12px 0}
+    .compare-table th,.compare-table td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+    .compare-table th{font-size:10px;font-weight:700;text-transform:uppercase;color:var(--muted);background:#F8FAFC}
+    .compare-table td:last-child,.compare-table th:last-child{text-align:right;font-weight:700}
+    .compare-table tr.highlight td{background:var(--primary-light);color:var(--primary-dark)}
+    .brand-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0 4px}
+    .brand-chip{padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#F8FAFC;font-size:12px;color:var(--muted)}
+    .brand-chip b{display:block;color:var(--ink);font-size:12px;margin-bottom:2px}
+    .tip-box,.note-box{margin-top:12px;padding:12px;border-radius:10px;font-size:12px;line-height:1.6}
+    .tip-box{background:var(--primary-light);border:1px solid #99F6E4;color:var(--primary-dark)}
+    .note-box{background:#FFFBEB;border:1px solid #FDE68A;color:#92400E}
+    .sidebar{display:flex;flex-direction:column;gap:14px}
+    .sidebar-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+    .sidebar-card h3{font-size:14px;font-weight:800;margin-bottom:10px}
+    .ref-table{font-size:12px}
+    .ref-table td{padding:6px 0;border-bottom:1px dashed var(--line)}
+    .ref-table td:last-child{text-align:right;font-weight:700}
+    .sidebar-list{list-style:none;font-size:12px;color:var(--muted);line-height:1.9}
+    .guide-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:28px 0}
+    .guide-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+    .guide-card h2{font-size:16px;font-weight:800;margin-bottom:8px}
+    .guide-card p,.guide-card li{font-size:14px;color:var(--muted)}
+    .guide-card ul{padding-left:18px;margin-top:6px}
+    .steps{display:grid;gap:10px;margin:12px 0}
+    .step{display:flex;gap:12px;padding:12px;background:#F8FAFC;border:1px solid var(--line);border-radius:12px;font-size:13px;color:var(--muted)}
+    .step b{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:var(--primary);color:#fff;font-size:12px;flex-shrink:0}
+    details{background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:8px}
+    details[open]{border-color:var(--primary)}
+    summary{padding:13px 16px;font-weight:700;cursor:pointer;list-style:none;font-size:14px}
+    summary::-webkit-details-marker{display:none}
+    details p{padding:0 16px 14px;font-size:13px;color:var(--muted);line-height:1.65}
+    footer{text-align:center;padding:24px;color:var(--muted);font-size:13px;border-top:1px solid var(--line);background:#fff;margin-top:20px}
+    .ad-top,.ad-sidebar,.ad-bottom,.ad-mid{display:flex;justify-content:center;align-items:center;margin:16px auto;overflow:hidden;min-height:50px;background:transparent}
+    .ad-top{width:100%;max-width:728px;min-height:90px}
+    .ad-mid{width:100%;max-width:728px;min-height:90px;margin:8px auto 24px}
+    .ad-sidebar{width:100%;max-width:300px;min-height:250px;border-radius:var(--radius)}
+    .ad-bottom{width:100%;max-width:320px;min-height:50px}
+    .sec-title{font-size:18px;font-weight:800;margin-bottom:12px;color:var(--ink)}
+    .chart-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+    .chart-tab{padding:8px 14px;border:1.5px solid var(--line);border-radius:10px;background:#fff;font:inherit;font-size:12px;font-weight:700;cursor:pointer;color:var(--muted)}
+    .chart-tab.active{border-color:var(--primary);background:var(--primary-light);color:var(--primary-dark)}
+    .table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:#fff;margin-bottom:20px}
+    .content-block{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;margin:0 0 20px}
+    .content-block h2{font-size:17px;font-weight:800;color:var(--ink);margin-bottom:8px}
+    .content-block p,.content-block li{font-size:14px;color:var(--muted)}
+    .content-block ul{padding-left:18px;margin-top:8px}
+    .content-block li{margin-bottom:4px}
+    .more-tools{margin:28px 0 8px;padding:20px;background:#fff;border:1px solid var(--line);border-radius:16px}
+    .more-tools h2{font-size:15px;font-weight:800;color:var(--ink);margin-bottom:12px}
+    .more-tools .links{display:flex;flex-wrap:wrap;gap:8px}
+    .more-tools a{font-size:12px;font-weight:700;color:var(--primary-dark);text-decoration:none;padding:8px 12px;border:1px solid var(--line);border-radius:999px;background:#fff}
+    .more-tools a:hover{border-color:var(--primary);background:var(--primary-light)}
+    @media(max-width:860px){
+      .layout,.form-grid,.result-grid,.guide-grid,.preview-grid,.brand-grid{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container"><a href="../" class="logo">Shoe Size Converter</a></div>
+</header>
+
+<section class="hero">
+  <div class="container">
+    <span class="hero-badge">US · UK · EU · CM · Mondopoint · AU · KR</span>
+    <h1>Shoe Size Converter</h1>
+    <p>Convert shoe sizes between US/Canada, UK/India, EU, Japan/Mexico (CM), China, Australia, Korea (mm) and measured foot length. Charts &amp; tips inspired by Calculator.net, RunRepeat sizing guides and ISO Mondopoint thinking.</p>
+    <div class="metrics">
+      <div class="metric-pill"><span>Foot length</span> most accurate</div>
+      <div class="metric-pill"><span>Live convert</span> as you type</div>
+      <div class="metric-pill"><span>Brand lasts</span> still vary</div>
+    </div>
+  </div>
+</section>
+
+<!-- Top ad: after hero so H1 stays LCP -->
+<div class="container">
+  <div class="ad-top">
+    <script>atOptions={'key':'b31a21d357a574f5abfe948e08497cc3','format':'iframe','height':90,'width':728,'params':{}};</script>
+    <script src="https://www.highperformanceformat.com/b31a21d357a574f5abfe948e08497cc3/invoke.js"></script>
+    <!-- 顶部广告脚本（加了属性） -->
+    <script data-cfasync="false" src="https://adsterra-xxx1.js"></script>
+  </div>
+</div>
+
+<div class="container">
+  <div class="layout">
+    <main class="card">
+      <h2>Convert your shoe size</h2>
+      <p class="sub">Pick a category, enter any known size or foot length — results update live, then fine-tune with the full charts below.</p>
+
+      <div class="sec-label">Category</div>
+      <div class="opt-row" id="catRow">
+        <button type="button" class="opt-btn active" data-cat="women">Women</button>
+        <button type="button" class="opt-btn" data-cat="men">Men</button>
+        <button type="button" class="opt-btn" data-cat="kids">Kids / Youth</button>
+        <button type="button" class="opt-btn" data-cat="infant">Infants</button>
+      </div>
+
+      <div class="form-grid">
+        <div>
+          <label for="system">I know my size in</label>
+          <select class="select" id="system">
+            <option value="us">US / Canada</option>
+            <option value="uk">UK / India</option>
+            <option value="eu">EU</option>
+            <option value="jp">JP / MX (CM)</option>
+            <option value="cn">China</option>
+            <option value="au">Australia</option>
+            <option value="kr">Korea (mm)</option>
+            <option value="cm">Foot length (cm)</option>
+            <option value="in">Foot length (inches)</option>
+            <option value="mm">Mondopoint (mm)</option>
+          </select>
+        </div>
+        <div>
+          <label for="sizeVal" id="sizeLabel">Size</label>
+          <input class="input" type="number" id="sizeVal" step="0.5" min="0" placeholder="e.g. 8" value="8">
+        </div>
+      </div>
+
+      <p class="hint">There is no universal shoe standard — Nike, Adidas and New Balance lasts differ. Foot length in CM/mm is the best cross-brand anchor (same idea as RunRepeat &amp; Mondopoint guides). Always confirm with the brand’s own chart before you buy.</p>
+
+      <div class="btn-row">
+        <button type="button" class="btn-main" id="btnCalc">Convert size</button>
+        <button type="button" class="btn-ghost" id="btnReset">Reset</button>
+      </div>
+
+      <div class="results" id="results"></div>
+
+      <div class="plan-preview" id="planPreview">
+        <h3>Your result preview</h3>
+        <p class="pv-sub">Enter a size — you’ll see conversions like this:</p>
+        <div class="preview-grid">
+          <div class="preview-cell"><div class="k">US</div><div class="v">8</div></div>
+          <div class="preview-cell"><div class="k">EU</div><div class="v">39</div></div>
+          <div class="preview-cell"><div class="k">CM</div><div class="v">24.6</div></div>
+        </div>
+        <p class="pv-sub" style="margin:0;text-align:center">Includes UK, JP/MX, China, AU, KR &amp; Mondopoint mm.</p>
+      </div>
+    </main>
+
+    <aside class="sidebar">
+      <div class="sidebar-card">
+        <h3>Quick adult refs</h3>
+        <table class="ref-table">
+          <tr><td>Women US 7 ≈</td><td>EU 38 · UK 5</td></tr>
+          <tr><td>Women US 8 ≈</td><td>EU 39 · UK 6</td></tr>
+          <tr><td>Men US 9 ≈</td><td>EU 41 · UK 8</td></tr>
+          <tr><td>Men US 10 ≈</td><td>EU 43 · UK 9</td></tr>
+          <tr><td>Men US 11 ≈</td><td>EU 44 · UK 10</td></tr>
+        </table>
+      </div>
+      <div class="sidebar-card">
+        <h3>Measure better</h3>
+        <ul class="sidebar-list">
+          <li>· Measure late in the day</li>
+          <li>· Stand; use the longer foot</li>
+          <li>· Heel to longest toe</li>
+          <li>· Prefer CM / Mondopoint</li>
+          <li>· Leave ~5–12 mm toe room</li>
+        </ul>
+      </div>
+      <div class="sidebar-card">
+        <h3>Fit factors</h3>
+        <ul class="sidebar-list">
+          <li>· Brand last &amp; model</li>
+          <li>· Width (B / D / 2E…)</li>
+          <li>· Sock thickness</li>
+          <li>· Running vs dress shoes</li>
+          <li>· Swelling &amp; toe shape</li>
+        </ul>
+      </div>
+      <div class="sidebar-card">
+        <h3>Quick example</h3>
+        <p style="font-size:13px;color:var(--muted);line-height:1.7;margin-bottom:10px">Women’s US 8 → EU 39, UK 6, ~24.6 cm / 246 mm.</p>
+        <button type="button" class="btn-ghost" style="width:100%" id="btnExample">Load example</button>
+      </div>
+      <div class="ad-sidebar">
+        <script>atOptions={'key':'5b2625d96c11d7b599cea160717bc0f6','format':'iframe','height':250,'width':300,'params':{}};</script>
+        <script src="https://www.highperformanceformat.com/5b2625d96c11d7b599cea160717bc0f6/invoke.js"></script>
+      </div>
+    </aside>
+  </div>
+
+  <section class="guide-grid">
+    <div class="guide-card">
+      <h2>Why sizes differ</h2>
+      <p>US, UK and EU systems grew separately long before global trade. The same foot gets different numbers — and brands still use proprietary lasts on top of any chart (a common theme on RunRepeat &amp; Calculator.net guides).</p>
+    </div>
+    <div class="guide-card">
+      <h2>CM / Mondopoint</h2>
+      <ul>
+        <li>Based on foot length in cm / mm</li>
+        <li>Common in JP, KR, MX &amp; sports gear</li>
+        <li>Often ≈ insole length, not bare foot</li>
+        <li>Best cross-brand starting point</li>
+        <li>ISO-style thinking: measure first</li>
+      </ul>
+    </div>
+    <div class="guide-card">
+      <h2>How to measure</h2>
+      <div class="steps">
+        <div class="step"><b>1</b><span>Trace both feet on paper while standing (end of day).</span></div>
+        <div class="step"><b>2</b><span>Measure heel → longest toe on the longer foot.</span></div>
+        <div class="step"><b>3</b><span>Convert with CM/mm, then verify the brand chart.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Mid ad: between guides and charts -->
+  <div class="ad-mid">
+    <!-- 文中广告脚本（加了属性） -->
+    <script data-cfasync="false" src="https://adsterra-xxx2.js"></script>
+  </div>
+
+  <div class="content-block">
+    <h2>Use foot length as your anchor</h2>
+    <p>Regional labels (US 9, EU 42, UK 8) are convenient in stores, but they are not a single physical standard. Measuring heel-to-toe in centimetres or millimetres — then matching that number on a brand’s chart — is the approach recommended by most modern sizing guides and by Mondopoint / ISO-style conversion tables.</p>
+    <ul>
+      <li>If a chart lists both “foot length” and “CM / Mondo”, prefer <strong>foot length</strong> for your measured foot.</li>
+      <li>CM on the box often tracks <strong>insole length</strong>, which is usually a little longer than bare foot length.</li>
+      <li>Everyday shoes: leave about <strong>5–10 mm</strong> in front of the toes; many runners prefer closer to <strong>~10–12 mm</strong>.</li>
+    </ul>
+  </div>
+
+  <h2 class="sec-title">Full conversion charts</h2>
+  <div class="chart-tabs" id="chartTabs">
+    <button type="button" class="chart-tab active" data-chart="women">Women</button>
+    <button type="button" class="chart-tab" data-chart="men">Men</button>
+    <button type="button" class="chart-tab" data-chart="kids">Kids / Youth</button>
+    <button type="button" class="chart-tab" data-chart="infant">Infants</button>
+  </div>
+  <div class="table-wrap">
+    <table class="compare-table" id="chartTable">
+      <thead>
+        <tr><th>US/CA</th><th>UK/IN</th><th>EU</th><th>JP/MX</th><th>CN</th><th>AU</th><th>KR mm</th><th>Inches</th><th>CM</th></tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
+
+  <div class="content-block">
+    <h2>Brand fit still matters</h2>
+    <p>Converters give a closest chart row — not a guarantee that every model will feel the same. Width, last shape and intended use change the final pick.</p>
+    <div class="brand-grid">
+      <div class="brand-chip"><b>Nike</b>Often feels snug / short — many shoppers size up a half size.</div>
+      <div class="brand-chip"><b>Adidas</b>Often true-to-size or slightly roomy vs Nike on the same US number.</div>
+      <div class="brand-chip"><b>New Balance</b>Strong width options (D, 2E, 4E) — length alone isn’t enough.</div>
+      <div class="brand-chip"><b>Dress / formal</b>Leather stretches; start closer to true size if you can try on.</div>
+    </div>
+    <p style="margin-top:12px">These are general community observations, not brand warranties. Always use the manufacturer’s mm/CM chart for that exact model.</p>
+  </div>
+
+  <h2 class="sec-title" style="margin-top:8px">FAQ</h2>
+  <details>
+    <summary>Is US women’s size the same as men’s?</summary>
+    <p>No. For the same foot length, women’s US sizes typically run about 1.5 sizes higher than men’s (e.g. women’s 8.5 ≈ men’s 7). Shape differs too — don’t just “size up” into the other gender’s last without checking width and fit.</p>
+  </details>
+  <details>
+    <summary>UK vs US — what’s the difference?</summary>
+    <p>UK adult sizes are usually about 1 size smaller than US men’s (US 10 ≈ UK 9). Women’s UK also differs from US women’s labeling. Convert carefully when shopping UK or India-labeled brands online.</p>
+  </details>
+  <details>
+    <summary>What about Australia and Korea?</summary>
+    <p>Australian men’s sizes often track close to UK; women’s AU can differ from US women’s labels. Korea commonly uses millimetres (e.g. 260). When in doubt, match your measured CM/mm on the brand chart.</p>
+  </details>
+  <details>
+    <summary>Why doesn’t my Nike size match Adidas?</summary>
+    <p>Manufacturers use different lasts. A US 10 in one brand can feel short or narrow in another. Prefer each brand’s official foot-length (mm/CM) chart over generic converters when accuracy matters — the same advice you’ll see on RunRepeat-style guides.</p>
+  </details>
+  <details>
+    <summary>What is Mondopoint?</summary>
+    <p>Mondopoint sizes shoes by foot length in millimetres (sometimes with width). Ski boots, skates and many Asian charts use CM/Mondopoint. It’s usually closer to insole length than bare foot — leave a little toe room.</p>
+  </details>
+  <details>
+    <summary>Should I size up for running shoes?</summary>
+    <p>Many runners prefer about a thumb’s width (~10 mm) of toe space because feet swell on long runs. Follow the brand’s running chart and your longer foot — not street-shoe habit alone.</p>
+  </details>
+  <details>
+    <summary>How accurate is this converter?</summary>
+    <p>It uses standard international conversion tables (in the spirit of Calculator.net / common ISO-style charts). Brands and models still vary. Treat results as a guide; try on when possible, and always check return policies for online buys.</p>
+  </details>
+</div>
+
+<div class="container">
+  <div class="ad-bottom">
+    <script>atOptions={'key':'5a3667e1a909df26029e97d7d01cf2b5','format':'iframe','height':50,'width':320,'params':{}};</script>
+    <script src="https://www.highperformanceformat.com/5a3667e1a909df26029e97d7d01cf2b5/invoke.js"></script>
+    <!-- 底部广告脚本（加了属性） -->
+    <script data-cfasync="false" src="https://adsterra-xxx3.js"></script>
+  </div>
+</div>
+
+<div class="container">
+  <div class="more-tools">
+    <h2>More tools on QuickCalc Hub</h2>
+    <div class="links">
+      <a href="../ns-76/">Shoe Size Converter (classic)</a>
+      <a href="../ns-36/">Ring Size Converter</a>
+      <a href="../ns-74/">Bra Size Calculator</a>
+      <a href="../ns-78/">Word Character Counter</a>
+      <a href="../">All tools</a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="container">Shoe Size Converter — educational estimates based on standard charts (Calculator.net / RunRepeat / Mondopoint-style references). Brand sizing varies. Always verify with the manufacturer’s size guide.</div>
+</footer>
+
+<script>
+(function(){
+  /* Charts inspired by Calculator.net / common international tables; AU≈UK for adults; KR≈cm*10 */
+  var CHARTS={
+    women:[
+      {us:4,uk:2,eu:34,jp:21,cn:32,inch:8.3,cm:21.2},
+      {us:4.5,uk:2.5,eu:34,jp:21.5,cn:33,inch:8.5,cm:21.6},
+      {us:5,uk:3,eu:35,jp:22,cn:34,inch:8.7,cm:22.0},
+      {us:5.5,uk:3.5,eu:36,jp:22.5,cn:35,inch:8.8,cm:22.4},
+      {us:6,uk:4,eu:36,jp:23,cn:36,inch:9.0,cm:22.9},
+      {us:6.5,uk:4.5,eu:37,jp:23.5,cn:37,inch:9.2,cm:23.3},
+      {us:7,uk:5,eu:38,jp:23.5,cn:37,inch:9.3,cm:23.7},
+      {us:7.5,uk:5.5,eu:38,jp:24,cn:38,inch:9.5,cm:24.1},
+      {us:8,uk:6,eu:39,jp:24.5,cn:39,inch:9.7,cm:24.6},
+      {us:8.5,uk:6.5,eu:39,jp:25,cn:40,inch:9.8,cm:25.0},
+      {us:9,uk:7,eu:40,jp:25.5,cn:41,inch:10.0,cm:25.4},
+      {us:9.5,uk:7.5,eu:41,jp:26,cn:42,inch:10.2,cm:25.8},
+      {us:10,uk:8,eu:41,jp:26,cn:42,inch:10.3,cm:26.2},
+      {us:10.5,uk:8.5,eu:42,jp:26.5,cn:43,inch:10.5,cm:26.7},
+      {us:11,uk:9,eu:43,jp:27,cn:44,inch:10.7,cm:27.1},
+      {us:11.5,uk:9.5,eu:43,jp:27.5,cn:45,inch:10.8,cm:27.5},
+      {us:12,uk:10,eu:44,jp:28,cn:46,inch:11.0,cm:27.9}
+    ],
+    men:[
+      {us:6,uk:5,eu:38,jp:23.5,cn:37,inch:9.3,cm:23.7},
+      {us:6.5,uk:5.5,eu:38,jp:24,cn:38,inch:9.5,cm:24.1},
+      {us:7,uk:6,eu:39,jp:24.5,cn:39,inch:9.7,cm:24.6},
+      {us:7.5,uk:6.5,eu:39,jp:25,cn:40,inch:9.8,cm:25.0},
+      {us:8,uk:7,eu:40,jp:25.5,cn:41,inch:10.0,cm:25.4},
+      {us:8.5,uk:7.5,eu:41,jp:26,cn:42,inch:10.2,cm:25.8},
+      {us:9,uk:8,eu:41,jp:26,cn:42,inch:10.3,cm:26.2},
+      {us:9.5,uk:8.5,eu:42,jp:26.5,cn:43,inch:10.5,cm:26.7},
+      {us:10,uk:9,eu:43,jp:27,cn:44,inch:10.7,cm:27.1},
+      {us:10.5,uk:9.5,eu:43,jp:27.5,cn:45,inch:10.8,cm:27.5},
+      {us:11,uk:10,eu:44,jp:28,cn:46,inch:11.0,cm:27.9},
+      {us:11.5,uk:10.5,eu:45,jp:28.5,cn:47,inch:11.2,cm:28.4},
+      {us:12,uk:11,eu:45,jp:29,cn:48,inch:11.3,cm:28.8},
+      {us:12.5,uk:11.5,eu:46,jp:29,cn:48,inch:11.5,cm:29.2},
+      {us:13,uk:12,eu:46,jp:29.5,cn:49,inch:11.7,cm:29.6},
+      {us:13.5,uk:12.5,eu:47,jp:30,cn:50,inch:11.8,cm:30.1},
+      {us:14,uk:13,eu:48,jp:30.5,cn:51,inch:12.0,cm:30.5}
+    ],
+    kids:[
+      {us:10.5,uk:9.5,eu:28,jp:17,cn:24,inch:6.8,cm:17.1},
+      {us:11,uk:10,eu:28,jp:17.5,cn:25,inch:6.9,cm:17.6},
+      {us:11.5,uk:10.5,eu:29,jp:18,cn:26,inch:7.1,cm:18.0},
+      {us:12,uk:11,eu:30,jp:18.5,cn:27,inch:7.3,cm:18.4},
+      {us:12.5,uk:11.5,eu:30,jp:19,cn:28,inch:7.4,cm:18.8},
+      {us:13,uk:12,eu:31,jp:19.5,cn:29,inch:7.6,cm:19.3},
+      {us:13.5,uk:12.5,eu:32,jp:19.5,cn:29,inch:7.8,cm:19.7},
+      {us:1,uk:13,eu:32,jp:20,cn:30,inch:7.9,cm:20.1},
+      {us:1.5,uk:13.5,eu:33,jp:20.5,cn:31,inch:8.1,cm:20.5},
+      {us:2,uk:1,eu:33,jp:21,cn:32,inch:8.3,cm:21.0},
+      {us:2.5,uk:1.5,eu:34,jp:21.5,cn:33,inch:8.4,cm:21.4},
+      {us:3,uk:2,eu:35,jp:22,cn:34,inch:8.6,cm:21.8},
+      {us:3.5,uk:2.5,eu:35,jp:22,cn:34,inch:8.8,cm:22.2},
+      {us:4,uk:3,eu:36,jp:22.5,cn:35,inch:8.9,cm:22.6},
+      {us:4.5,uk:3.5,eu:37,jp:23,cn:36,inch:9.1,cm:23.1},
+      {us:5,uk:4,eu:37,jp:23.5,cn:37,inch:9.3,cm:23.5},
+      {us:5.5,uk:4.5,eu:38,jp:24,cn:38,inch:9.4,cm:23.9},
+      {us:6,uk:5,eu:39,jp:24.5,cn:39,inch:9.6,cm:24.3},
+      {us:6.5,uk:5.5,eu:39,jp:25,cn:40,inch:9.8,cm:24.8},
+      {us:7,uk:6,eu:40,jp:25,cn:40,inch:9.9,cm:25.2}
+    ],
+    infant:[
+      {us:2,uk:1,eu:17,jp:10,cn:10,inch:3.9,cm:9.9},
+      {us:2.5,uk:1.5,eu:18,jp:10.5,cn:11,inch:4.1,cm:10.4},
+      {us:3,uk:2,eu:18,jp:11,cn:12,inch:4.3,cm:10.8},
+      {us:3.5,uk:2.5,eu:19,jp:11,cn:12,inch:4.4,cm:11.2},
+      {us:4,uk:3,eu:19,jp:11.5,cn:13,inch:4.6,cm:11.6},
+      {us:4.5,uk:3.5,eu:20,jp:12,cn:14,inch:4.8,cm:12.1},
+      {us:5,uk:4,eu:21,jp:12.5,cn:15,inch:4.9,cm:12.5},
+      {us:5.5,uk:4.5,eu:21,jp:13,cn:16,inch:5.1,cm:12.9},
+      {us:6,uk:5,eu:22,jp:13.5,cn:17,inch:5.3,cm:13.3},
+      {us:6.5,uk:5.5,eu:23,jp:14,cn:18,inch:5.4,cm:13.8},
+      {us:7,uk:6,eu:23,jp:14,cn:18,inch:5.6,cm:14.2},
+      {us:7.5,uk:6.5,eu:24,jp:14.5,cn:19,inch:5.8,cm:14.6},
+      {us:8,uk:7,eu:25,jp:15,cn:20,inch:5.9,cm:15.0},
+      {us:8.5,uk:7.5,eu:25,jp:15.5,cn:21,inch:6.1,cm:15.5},
+      {us:9,uk:8,eu:26,jp:16,cn:22,inch:6.3,cm:15.9},
+      {us:9.5,uk:8.5,eu:26,jp:16.5,cn:23,inch:6.4,cm:16.3},
+      {us:10,uk:9,eu:27,jp:16.5,cn:23,inch:6.6,cm:16.7}
+    ]
+  };
+
+  function enrich(rows,kind){
+    for(var i=0;i<rows.length;i++){
+      var r=rows[i];
+      r.mm=Math.round(r.cm*10);
+      r.kr=r.mm;
+      /* AU men ≈ UK; AU women often track US; kids ≈ UK — chart estimates only */
+      if(kind==='women')r.au=r.us;
+      else r.au=r.uk;
+    }
+    return rows;
+  }
+  enrich(CHARTS.women,'women');
+  enrich(CHARTS.men,'men');
+  enrich(CHARTS.kids,'kids');
+  enrich(CHARTS.infant,'infant');
+
+  var cat='women';
+  var chartView='women';
+  var byId=function(id){return document.getElementById(id);};
+  var liveTimer=null;
+
+  function fmt(n){
+    if(n==null||isNaN(n))return '—';
+    return (Math.round(n*10)/10).toString().replace(/\.0$/,'');
+  }
+
+  function nearest(rows,key,val){
+    var best=null,bestDiff=Infinity;
+    for(var i=0;i<rows.length;i++){
+      var d=Math.abs(rows[i][key]-val);
+      if(d<bestDiff){bestDiff=d;best=rows[i];}
+    }
+    return best;
+  }
+
+  function updateLabel(){
+    var s=byId('system').value;
+    var map={
+      us:'US / Canada size',uk:'UK / India size',eu:'EU size',jp:'JP / MX (CM)',
+      cn:'China size',au:'Australia size',kr:'Korea (mm)',cm:'Foot length (cm)',
+      in:'Foot length (inches)',mm:'Mondopoint (mm)'
+    };
+    byId('sizeLabel').textContent=map[s]||'Size';
+  }
+
+  function findRow(){
+    var rows=CHARTS[cat];
+    var sys=byId('system').value;
+    var val=parseFloat(byId('sizeVal').value);
+    if(isNaN(val)||val<=0)return null;
+    var key=sys==='in'?'inch':sys;
+    return nearest(rows,key,val);
+  }
+
+  function render(opts){
+    opts=opts||{};
+    var row=findRow();
+    if(!row){
+      if(!opts.silent)alert('Enter a valid size or foot length.');
+      return;
+    }
+    var catLabel={women:"Women's",men:"Men's",kids:'Kids / Youth',infant:'Infant / Toddler'}[cat];
+    var html='';
+    html+='<div class="live-tag"><i></i> Closest chart match</div>';
+    html+='<div class="result-hero"><div class="lbl">'+catLabel+' · standard chart</div>';
+    html+='<div class="val">US '+fmt(row.us)+'</div>';
+    html+='<div class="sub">≈ '+fmt(row.cm)+' cm · '+fmt(row.mm)+' mm · '+fmt(row.inch)+' in</div></div>';
+
+    html+='<div class="result-grid">';
+    html+='<div class="result-cell"><div class="k">UK / India</div><div class="v">'+fmt(row.uk)+'</div></div>';
+    html+='<div class="result-cell"><div class="k">EU</div><div class="v">'+fmt(row.eu)+'</div></div>';
+    html+='<div class="result-cell"><div class="k">JP / MX</div><div class="v">'+fmt(row.jp)+'</div></div>';
+    html+='</div>';
+
+    html+='<div class="result-grid">';
+    html+='<div class="result-cell"><div class="k">China</div><div class="v">'+fmt(row.cn)+'</div></div>';
+    html+='<div class="result-cell"><div class="k">Australia</div><div class="v">'+fmt(row.au)+'</div></div>';
+    html+='<div class="result-cell"><div class="k">Korea (mm)</div><div class="v">'+fmt(row.kr)+'</div></div>';
+    html+='</div>';
+
+    html+='<table class="summary-table">';
+    html+='<tr><td>Category</td><td>'+catLabel+'</td></tr>';
+    html+='<tr><td>US / Canada</td><td>'+fmt(row.us)+'</td></tr>';
+    html+='<tr><td>UK / India</td><td>'+fmt(row.uk)+'</td></tr>';
+    html+='<tr><td>EU</td><td>'+fmt(row.eu)+'</td></tr>';
+    html+='<tr><td>Japan / Mexico</td><td>'+fmt(row.jp)+'</td></tr>';
+    html+='<tr><td>China</td><td>'+fmt(row.cn)+'</td></tr>';
+    html+='<tr><td>Australia</td><td>'+fmt(row.au)+'</td></tr>';
+    html+='<tr><td>Korea / Mondopoint</td><td>'+fmt(row.kr)+' mm</td></tr>';
+    html+='<tr><td>Foot length</td><td>'+fmt(row.cm)+' cm / '+fmt(row.inch)+' in</td></tr>';
+    html+='</table>';
+
+    html+='<div class="tip-box"><strong>Tip:</strong> Prefer CM/mm on the brand chart. Mondopoint/CM often tracks insole length — leave ~5–10 mm in front of your toes for everyday shoes (runners often want a bit more).</div>';
+    html+='<div class="note-box"><strong>Disclaimer:</strong> Standard chart estimate only. Nike, Adidas, New Balance and others size differently. Confirm with the brand guide before purchase.</div>';
+
+    byId('results').innerHTML=html;
+    byId('results').classList.add('show');
+    byId('planPreview').classList.add('hide');
+
+    chartView=cat;
+    document.querySelectorAll('#chartTabs .chart-tab').forEach(function(b){
+      b.classList.toggle('active',b.getAttribute('data-chart')===chartView);
+    });
+    renderChart();
+    highlightChart(row.us);
+  }
+
+  function scheduleLive(){
+    clearTimeout(liveTimer);
+    liveTimer=setTimeout(function(){render({silent:true});},220);
+  }
+
+  function renderChart(){
+    var rows=CHARTS[chartView];
+    var tbody=byId('chartTable').querySelector('tbody');
+    var html='';
+    for(var i=0;i<rows.length;i++){
+      var r=rows[i];
+      html+='<tr data-us="'+r.us+'"><td>'+fmt(r.us)+'</td><td>'+fmt(r.uk)+'</td><td>'+fmt(r.eu)+'</td><td>'+fmt(r.jp)+'</td><td>'+fmt(r.cn)+'</td><td>'+fmt(r.au)+'</td><td>'+fmt(r.kr)+'</td><td>'+fmt(r.inch)+'</td><td>'+fmt(r.cm)+'</td></tr>';
+    }
+    tbody.innerHTML=html;
+  }
+
+  function highlightChart(us){
+    var trs=byId('chartTable').querySelectorAll('tbody tr');
+    for(var i=0;i<trs.length;i++){
+      var match=parseFloat(trs[i].getAttribute('data-us'))===us;
+      trs[i].classList.toggle('highlight',match);
+    }
+  }
+
+  function reset(){
+    cat='women';
+    document.querySelectorAll('#catRow .opt-btn').forEach(function(b){
+      b.classList.toggle('active',b.getAttribute('data-cat')==='women');
+    });
+    byId('system').value='us';
+    byId('sizeVal').value='8';
+    updateLabel();
+    byId('results').classList.remove('show');
+    byId('results').innerHTML='';
+    byId('planPreview').classList.remove('hide');
+    chartView='women';
+    document.querySelectorAll('#chartTabs .chart-tab').forEach(function(b){
+      b.classList.toggle('active',b.getAttribute('data-chart')==='women');
+    });
+    renderChart();
+  }
+
+  function loadExample(){
+    reset();
+    byId('sizeVal').value='8';
+    render();
+  }
+
+  document.querySelectorAll('#catRow .opt-btn').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      cat=btn.getAttribute('data-cat');
+      document.querySelectorAll('#catRow .opt-btn').forEach(function(b){b.classList.remove('active');});
+      btn.classList.add('active');
+      scheduleLive();
+    });
+  });
+
+  document.querySelectorAll('#chartTabs .chart-tab').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      chartView=btn.getAttribute('data-chart');
+      document.querySelectorAll('#chartTabs .chart-tab').forEach(function(b){b.classList.remove('active');});
+      btn.classList.add('active');
+      renderChart();
+    });
+  });
+
+  byId('system').addEventListener('change',function(){updateLabel();scheduleLive();});
+  byId('sizeVal').addEventListener('input',scheduleLive);
+  byId('btnCalc').addEventListener('click',function(){render();});
+  byId('btnReset').addEventListener('click',reset);
+  byId('btnExample').addEventListener('click',loadExample);
+
+  updateLabel();
+  renderChart();
+  render({silent:true});
+})();
+</script>
+</body>
+</html>
